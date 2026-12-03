@@ -238,6 +238,23 @@ class TestHorarioTorto(unittest.TestCase):
     def test_espacamento_irregular(self):
         self.assertEqual(S.parse_hours("Arthur ( 19 h - 7 h )"), "19h-7h")
 
+    def test_sem_h_nenhum(self):
+        # Dez/2026: "(19-7)" virou plantão cheio e o domingo saiu como 24h.
+        self.assertEqual(S.parse_hours("Arthur (19-7)"), "19h-7h")
+
+    def test_h_so_no_fim(self):
+        self.assertEqual(S.parse_hours("Arthur (19-7h)"), "19h-7h")
+
+    def test_h_so_no_inicio(self):
+        self.assertEqual(S.parse_hours("Arthur (19h-7)"), "19h-7h")
+
+    def test_sem_h_gera_anomalia(self):
+        S.parse_hours("Arthur (19-7)", "Dez 2026-12-06")
+        self.assertEqual(len(S.ANOMALIAS), 1)
+
+    def test_nome_sem_horario_segue_cheio(self):
+        self.assertIsNone(S.parse_hours("Arthur"))
+
     def test_formato_canonico_nao_gera_anomalia(self):
         S.parse_hours("Arthur (19h-7h)", "Jan 2026-01-01")
         self.assertEqual(S.ANOMALIAS, [])

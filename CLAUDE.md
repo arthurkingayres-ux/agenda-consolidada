@@ -20,7 +20,7 @@ Hospedado em GitHub Pages: <https://arthurkingayres-ux.github.io/agenda-consolid
 | `manifest.json`, `icon-*.png/svg` | Metadata PWA. |
 | `notifications-worker/src/index.js` | Cloudflare Worker que faz Web Push (RFC 8291 + 8292 com Web Crypto API; sem deps npm). Sem `wrangler.toml` no repo — config vive no dashboard Cloudflare. |
 | `scripts/sync_sobreavisos.py` | Sync do dict `SOBREAVISOS` a partir da planilha. Rodado pelo GitHub Actions. |
-| `tests/` | Suíte do parser (37 testes, só stdlib). `tests/fixtures/sheet.json` é a grade real **anonimizada**. |
+| `tests/` | Suíte do parser (42 testes, só stdlib). `tests/fixtures/sheet.json` é a grade real **anonimizada**. |
 | `.github/workflows/` | `sync-sobreavisos.yml` (cron seg/qui) e `tests.yml` (push/PR). |
 | `routines/daily-sync-sobreavisos.md` | Prompt da cloud routine **desativada** em 2026-07-23. Histórico. |
 | `docs/superpowers/{specs,plans}/` | Specs e planos de features passadas. Histórico, não normativo. |

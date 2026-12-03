@@ -54,7 +54,9 @@ CELL_RE = re.compile(r"^\s*(P1|P2|Chefe)\s*:\s*(.*)$", re.IGNORECASE)
 # Casa o intervalo em qualquer lugar do texto, com ou sem parênteses. A planilha
 # tem células com parêntese faltando ("Arthur 7h-13h)"); exigir os dois fazia o
 # turno virar plantão cheio silenciosamente. Ver ANOMALIAS.
-TIME_RE = re.compile(r"(\d{1,2})\s*h\s*-\s*(\d{1,2})\s*h", re.IGNORECASE)
+# O "h" é opcional pelo mesmo motivo: "(19-7)" e "(19-7h)" viravam plantão cheio
+# (dez/2026). Os lookarounds impedem casar pedaço de um número maior.
+TIME_RE = re.compile(r"(?<!\d)(\d{1,2})\s*h?\s*-\s*(\d{1,2})\s*h?(?!\d)", re.IGNORECASE)
 WELL_FORMED_RE = re.compile(r"\(\s*\d{1,2}\s*h\s*-\s*\d{1,2}\s*h\s*\)", re.IGNORECASE)
 RANGE_RE = re.compile(r"^\s*(\d{1,2})\s*h\s*-\s*(\d{1,2})\s*h\s*$", re.IGNORECASE)
 
